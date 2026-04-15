@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Love ❤️</title>
+
+<style>
+
+/* TON CSS */
+body {
+  background: #000;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#ui .love {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: -225px 0 0 -225px;
+}
+
+#ui .love_word {
+  color: #ea80b0;
+  font-size: 1.4rem;
+  transform: translateY(-100%) rotateZ(-30deg);
+  font-family: Arial;
+  text-shadow: 0 0 10px #fff;
+  letter-spacing: 2px;
+}
+
+#ui .love:last-child .love_word {
+  color: #fff;
+  font-size: 2rem;
+  text-shadow: 0 0 10px #ea80b0;
+}
+
+#ui .love_horizontal {
+  animation: horizontal 10s infinite alternate ease-in-out;
+}
+
+#ui .love_vertical {
+  animation: vertical 20s infinite linear;
+}
+
+/* animations */
+@keyframes horizontal {
+  from { transform: translateX(0px); }
+  to { transform: translateX(450px); }
+}
+
+@keyframes vertical {
+  0% { transform: translateY(180px); }
+  50% { transform: translateY(-180px); }
+  100% { transform: translateY(180px); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="ui"></div>
+
+<script>
+let ui = document.getElementById("ui");
+
+// créer 100 "I Love You"
+for (let i = 0; i < 100; i++) {
+  let love = document.createElement("div");
+  love.className = "love";
+
+  let horizontal = document.createElement("div");
+  horizontal.className = "love_horizontal";
+
+  let vertical = document.createElement("div");
+  vertical.className = "love_vertical";
+
+  let word = document.createElement("div");
+  word.className = "love_word";
+  word.innerHTML = "❤️ I Love You";
+
+  vertical.appendChild(word);
+  horizontal.appendChild(vertical);
+  love.appendChild(horizontal);
+
+  ui.appendChild(love);
+}
+</script>
+
+</body>
+</html>
